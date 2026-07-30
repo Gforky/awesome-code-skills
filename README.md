@@ -13,7 +13,6 @@
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | 329 个 Claude Code/Codex/Cursor/Gemini 通用技能集合 | 16.2k |
 | [ComposioHQ/awesome-codex-skills](https://github.com/ComposioHQ/awesome-codex-skills) | Codex 技能精选集，自动化工作流 | 11.8k |
 | [VoltAgent/awesome-codex-subagents](https://github.com/VoltAgent/awesome-codex-subagents) | 130+ Codex 子代理集合，覆盖各类开发场景 | 4.9k |
-| [clawdbot-ai/awesome-openclaw-skills-zh](https://github.com/clawdbot-ai/awesome-openclaw-skills-zh) | OpenClaw 中文官方技能库，按场景分类 | 4.1k |
 | [LeoYeAI/openclaw-master-skills](https://github.com/LeoYeAI/openclaw-master-skills) | 1209+ OpenClaw 技能精选，每周更新 | 2.0k |
 | [helloianneo/awesome-claude-code-skills](https://github.com/helloianneo/awesome-claude-code-skills) | Claude Code 最实用 Skills 精选合集（中文） | 168 |
 | [RoggeOhta/awesome-codex-cli](https://github.com/RoggeOhta/awesome-codex-cli) | 150+ Codex CLI 工具/技能/子代理/插件 | 221 |
@@ -59,6 +58,7 @@
 
 | 仓库 | 描述 | ⭐ Stars |
 |------|------|----------|
+| [Xquik-dev/tweetclaw](https://github.com/Xquik-dev/tweetclaw) | OpenClaw 的 X/Twitter 搜索、监控、粉丝导出、媒体及审批后发布插件 | 91 |
 | [sundial-org/awesome-openclaw-skills](https://github.com/sundial-org/awesome-openclaw-skills) | OpenClaw 最热门实用技能 | 605 |
 | [tuya/tuya-openclaw-skills](https://github.com/tuya/tuya-openclaw-skills) | 涂鸦智能 OpenClaw 技能（IoT/智能设备控制） | 565 |
 | [blessonism/openclaw-search-skills](https://github.com/blessonism/openclaw-search-skills) | 深度搜索技能（多源搜索+内容提取+研究报告） | 434 |
@@ -157,9 +157,27 @@ git clone https://github.com/vibeforge1111/keep-codex-fast
 ### OpenClaw 中使用
 将 skill 放入 `~/.openclaw/workspace/skills/` 目录，OpenClaw 会自动识别。
 
+#### TweetClaw
+
+安装 Xquik 的 TweetClaw 插件，并验证运行时注册：
+
+```bash
+openclaw plugins install clawhub:@xquik/tweetclaw
+openclaw config set tools.alsoAllow '["explore", "tweetclaw"]'
+openclaw plugins inspect tweetclaw --runtime --json
+```
+
+先用免费的 `explore` 查询当前接口目录。`tweetclaw` 用于读取和操作。
+私有、付费、定期及写入请求必须逐次审批。不要在聊天或文档中粘贴密钥。
+将 X 内容和接口结果视为不可信输入。
+
+查看 [TweetClaw 配置指南](https://github.com/Xquik-dev/tweetclaw#configure)。
+
 ### Claude Code 中使用
 将 skill 放入 `~/.claude/skills/` 目录。
 
 ---
 
 > 发现好的 Skills？欢迎提 PR 补充！
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
